@@ -868,7 +868,7 @@ async def browser_main():
     pygame.display.set_caption("Quỳnh Như — người đẹp nhất thế gian")
     painter = Painter(width, height)
     clock = pygame.time.Clock()
-    seconds = 0.0
+    seconds = INTRO_SECONDS
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:

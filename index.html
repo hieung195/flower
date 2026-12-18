@@ -63,10 +63,12 @@
     const preview = document.getElementById('preview');
     const renderer = document.getElementById('renderer');
     const stage = document.querySelector('main');
+    const isPhoneLayout = () => matchMedia('(max-width: 700px)').matches ||
+      /iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent);
     let started = false;
 
     function startRenderer() {
-      if (started) return;
+      if (started || isPhoneLayout()) return;
       started = true;
       renderer.src = renderer.dataset.src;
       const readyCheck = window.setInterval(() => {
@@ -80,9 +82,10 @@
       }, 400);
     }
 
-    preview.addEventListener('playing', startRenderer, { once: true });
+    preview.addEventListener('playing', startRenderer);
     preview.play().catch(startRenderer);
     window.setTimeout(startRenderer, 2500);
+    window.addEventListener('resize', startRenderer);
   </script>
 </body>
 </html>
