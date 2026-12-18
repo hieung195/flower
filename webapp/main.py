@@ -95,13 +95,13 @@ FONT_DIR = Path(__file__).resolve().parent / "fonts"
 EMPTY_M, TULIP_M, STEM_M, LEAF_M, BLOSSOM_M, PAPER_M, RIBBON_M, PETAL_M = range(8)
 TOKENS = (
     (" ", " ", " "),
-    ("(;)", "tulip()", "tulip{}bloom()"),
-    ("|;", "stem|", "stem()"),
-    (";,", "leaf;", "leaf()"),
-    ("*", "*o", "@*"),
-    (":;", "wrap=", "paper[]="),
-    ("=-", "bow()", "ribbon[]"),
-    ("~", "petal", "petal"),
+    ("quynhnhu", "quynhnhu", "quynhnhu"),
+    ("quynhnhu", "quynhnhu", "quynhnhu"),
+    ("quynhnhu", "quynhnhu", "quynhnhu"),
+    ("quynhnhu", "quynhnhu", "quynhnhu"),
+    ("quynhnhu", "quynhnhu", "quynhnhu"),
+    ("quynhnhu", "quynhnhu", "quynhnhu"),
+    ("quynhnhu", "quynhnhu", "quynhnhu"),
 )
 
 TAU = math.tau
