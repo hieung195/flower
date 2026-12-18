@@ -40,7 +40,7 @@
     }
     main.live iframe { z-index: 3; opacity: 1; }
     main.live video { opacity: 0; }
-    @media (max-width: 700px) {
+    @media (max-width: 700px) and (max-aspect-ratio: 1/2) {
       video { object-fit: cover; }
     }
     @media (prefers-reduced-motion: reduce) {
