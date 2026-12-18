@@ -2,24 +2,18 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050505">
   <title>Quỳnh Như — người đẹp nhất thế gian</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: #050505; }
-    body { min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
-    main { width: 100%; height: 100svh; display: grid; place-items: center; background: radial-gradient(ellipse at center, #17100c 0, #050505 72%); }
-    video { display: block; width: 100%; height: 100%; max-width: min(100vw, 56.25svh); object-fit: contain; pointer-events: none; user-select: none; -webkit-user-select: none; }
+    html, body, main { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #050505; }
+    iframe { width: 100%; height: 100%; display: block; border: 0; background: #050505; }
   </style>
 </head>
 <body>
   <main aria-label="Hoạt ảnh bó hoa tulip ASCII 3D tặng Quỳnh Như">
-    <video autoplay muted loop playsinline preload="auto" tabindex="-1" aria-label="Bó hoa tulip ASCII 3D với dòng chữ quỳnh như - người đẹp nhất thế gian">
-      <source src="/video/tulip_bouquet.mp4" type="video/mp4">
-      Trình duyệt của bạn chưa hỗ trợ phát video.
-    </video>
+    <iframe src="/runtime/" title="Bó hoa tulip ASCII 3D" allow="autoplay; fullscreen" referrerpolicy="no-referrer" onload="this.contentDocument.body.style.background='#050505'"></iframe>
   </main>
-  <script>document.addEventListener("contextmenu", event => event.preventDefault());</script>
 </body>
 </html>
