@@ -1,6 +1,6 @@
 # Flower
 
-A Python/Pygame animated tulip bouquet, with a browser version for Vercel.
+A Python/Pygame animated tulip bouquet, with the original animation rendered as a looping video for browser viewing on Vercel.
 
 ## Run the Python version
 
@@ -11,4 +11,4 @@ python3 tulip_bouquet.py
 
 ## Browser version
 
-Open `index.html` locally or deploy the project to Vercel as a static site.
+Open `index.html` locally or deploy the project to Vercel as a static site. The exact Pygame animation is included at `video/tulip_bouquet.mp4`.

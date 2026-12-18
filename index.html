@@ -3,59 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090707">
+  <meta name="theme-color" content="#050505">
   <title>Quỳnh Như — người đẹp nhất thế gian</title>
   <style>
-    :root { color-scheme: dark; font-family: Georgia, 'Times New Roman', serif; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100svh; display: grid; place-items: center; overflow: hidden; color: #f7e9e3; background: radial-gradient(ellipse at 50% 44%, #281116 0, #100a0b 48%, #070606 100%); }
-    main { width: min(100vw, 760px); min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 18px 38px; position: relative; }
-    .glow { position: absolute; width: min(84vw, 560px); aspect-ratio: 1; top: 17%; border-radius: 50%; background: #ff66831c; filter: blur(80px); animation: breathe 5s ease-in-out infinite; }
-    svg { width: min(88vw, 550px); height: auto; overflow: visible; position: relative; filter: drop-shadow(0 20px 34px #0009); }
-    .stem { fill: none; stroke: #678b4a; stroke-width: 8; stroke-linecap: round; }
-    .leaf { fill: #527840; stroke: #8ea762; stroke-width: 1.5; transform-box: fill-box; transform-origin: bottom center; animation: sway 4s ease-in-out infinite alternate; }
-    .flower { transform-box: fill-box; transform-origin: 50% 100%; animation: bloom 1.8s cubic-bezier(.2,.8,.2,1) both, sway 4s ease-in-out infinite alternate; }
-    .petal { fill: url(#petal); stroke: #ffb2bd; stroke-width: 1.2; }
-    .center { fill: #f8ca83; }
-    .paper { fill: url(#wrap); stroke: #d8b293; stroke-width: 2; }
-    .ribbon { fill: #c53f55; stroke: #ff9ba7; stroke-width: 2; }
-    .title { position: relative; margin: -2px 0 0; text-align: center; font-size: clamp(25px, 6vw, 42px); font-weight: 700; letter-spacing: .01em; color: #ff394b; opacity: .8; text-shadow: 0 0 24px #ff243c70; animation: appear 1.5s .5s both; }
-    .sub { position: relative; margin-top: 12px; color: #c4a5a0; font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; opacity: .68; animation: appear 1.5s .8s both; }
-    .spark { position: absolute; color: #ffd398; opacity: 0; animation: twinkle 3.2s ease-in-out infinite; }
-    .s1 { top: 19%; left: 17%; font-size: 18px; }.s2 { top: 28%; right: 15%; animation-delay: 1.2s; }.s3 { top: 52%; left: 12%; animation-delay: 2s; }
-    @keyframes sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
-    @keyframes bloom { from { transform: scale(.2); opacity: .3; } to { transform: scale(1); opacity: 1; } }
-    @keyframes breathe { 50% { transform: scale(1.12); opacity: .65; } }
-    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { } }
-    @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.6); } 50% { opacity: .9; transform: scale(1.1); } }
-    @media (max-height: 650px) { svg { width: min(70vh, 420px); } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+    html, body { margin: 0; min-height: 100%; background: #050505; }
+    body { min-height: 100svh; display: grid; place-items: center; overflow: hidden; }
+    main { width: 100%; height: 100svh; display: grid; place-items: center; background: radial-gradient(ellipse at center, #17100c 0, #050505 72%); }
+    video { display: block; width: 100%; height: 100%; max-width: min(100vw, 56.25svh); object-fit: contain; }
   </style>
 </head>
 <body>
-<main aria-label="Bó hoa tulip dành tặng Quỳnh Như">
-  <div class="glow"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
-  <svg viewBox="0 0 520 590" role="img" aria-label="Bó hoa tulip hồng">
-    <defs>
-      <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd0d0"/><stop offset=".5" stop-color="#f16d8b"/><stop offset="1" stop-color="#a82450"/></linearGradient>
-      <linearGradient id="wrap" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d7b9"/><stop offset="1" stop-color="#a77c66"/></linearGradient>
-      <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7c9c4"/><stop offset="1" stop-color="#c28983"/></linearGradient>
-    </defs>
-    <g class="stems">
-      <path class="stem" d="M250 430 Q222 315 145 145"/><path class="stem" d="M256 430 Q245 300 222 105"/><path class="stem" d="M260 430 Q278 280 310 125"/><path class="stem" d="M264 430 Q320 320 385 175"/><path class="stem" d="M250 430 Q190 340 80 235"/><path class="stem" d="M267 430 Q345 350 445 270"/>
-      <path class="leaf" d="M231 362 Q145 315 115 350 Q165 385 231 362Z"/><path class="leaf" d="M282 345 Q340 284 390 302 Q350 350 282 345Z"/><path class="leaf" d="M240 400 Q145 382 130 420 Q185 444 240 400Z"/><path class="leaf" d="M276 390 Q357 350 410 380 Q360 420 276 390Z"/>
-    </g>
-    <g class="flower" style="animation-delay:.05s"><path class="petal" d="M117 155 Q113 103 143 83 Q164 105 155 151 Q181 91 201 105 Q211 133 169 170Z"/><path class="petal" d="M133 159 Q111 119 126 91 Q146 119 151 152 Q158 104 179 102 Q197 126 170 164Z"/><circle class="center" cx="151" cy="151" r="5"/></g>
-    <g class="flower" style="animation-delay:.18s"><path class="petal" d="M197 116 Q190 59 220 38 Q245 62 234 113 Q257 53 281 67 Q290 97 248 130Z"/><path class="petal" d="M214 119 Q190 79 205 47 Q230 77 236 112 Q240 61 263 61 Q284 84 254 122Z"/><circle class="center" cx="235" cy="111" r="5"/></g>
-    <g class="flower" style="animation-delay:.26s"><path class="petal" d="M285 137 Q280 81 312 59 Q336 85 323 135 Q348 74 372 89 Q381 120 338 151Z"/><path class="petal" d="M302 141 Q279 100 296 69 Q320 99 325 134 Q331 83 354 83 Q375 106 344 145Z"/><circle class="center" cx="326" cy="132" r="5"/></g>
-    <g class="flower" style="animation-delay:.36s"><path class="petal" d="M365 187 Q360 135 390 113 Q413 137 402 184 Q425 126 449 140 Q458 170 417 201Z"/><path class="petal" d="M381 190 Q359 152 374 123 Q399 151 404 184 Q409 136 432 135 Q453 157 423 195Z"/><circle class="center" cx="405" cy="181" r="5"/></g>
-    <g class="flower" style="animation-delay:.12s"><path class="petal" d="M55 245 Q49 192 79 170 Q103 195 91 242 Q115 183 139 198 Q148 228 106 259Z"/><path class="petal" d="M72 249 Q49 208 65 179 Q89 207 94 242 Q99 191 122 191 Q143 215 113 253Z"/><circle class="center" cx="95" cy="239" r="5"/></g>
-    <g class="flower" style="animation-delay:.44s"><path class="petal" d="M421 278 Q415 226 445 204 Q468 229 457 276 Q481 217 505 232 Q514 262 472 293Z"/><path class="petal" d="M438 282 Q415 241 431 212 Q455 241 460 276 Q465 225 488 225 Q509 249 479 286Z"/><circle class="center" cx="461" cy="272" r="5"/></g>
-    <path class="paper" d="M120 330 Q260 378 400 330 L340 520 Q260 555 180 520Z"/><path d="M120 330 Q260 415 400 330 L374 402 Q260 463 146 402Z" fill="url(#back)" opacity=".8"/>
-    <path class="ribbon" d="M250 423 C220 390 184 412 202 438 Q218 456 253 432 C218 456 227 490 251 473 Q266 461 260 435 C278 472 315 461 302 436 Q292 419 263 428Z"/><circle cx="257" cy="430" r="10" fill="#ef7886" stroke="#ffd0d0" stroke-width="2"/>
-  </svg>
-  <h1 class="title">quỳnh như - người đẹp nhất thế gian</h1>
-  <div class="sub">with love · tulip bouquet</div>
-</main>
+  <main aria-label="Hoạt ảnh bó hoa tulip ASCII 3D tặng Quỳnh Như">
+    <video autoplay muted loop playsinline controls preload="auto" aria-label="Bó hoa tulip ASCII 3D với dòng chữ quỳnh như - người đẹp nhất thế gian">
+      <source src="/video/tulip_bouquet.mp4" type="video/mp4">
+      Trình duyệt của bạn chưa hỗ trợ phát video.
+    </video>
+  </main>
 </body>
 </html>
