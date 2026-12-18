@@ -4,16 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050505">
+  <meta name="description" content="Bó hoa tulip ASCII 3D tặng Quỳnh Như">
   <title>Quỳnh Như — người đẹp nhất thế gian</title>
   <style>
     * { box-sizing: border-box; }
-    html, body, main { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #050505; }
-    iframe { width: 100%; height: 100%; display: block; border: 0; background: #050505; }
+    html, body, main {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      margin: 0;
+      overflow: hidden;
+      background: #050505;
+    }
+    main { position: relative; isolation: isolate; }
+    video, iframe {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #050505;
+    }
+    video {
+      z-index: 2;
+      object-fit: contain;
+      opacity: 1;
+      transition: opacity 700ms ease;
+      pointer-events: none;
+    }
+    iframe {
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 700ms ease;
+    }
+    main.live iframe { z-index: 3; opacity: 1; }
+    main.live video { opacity: 0; }
+    @media (max-width: 700px) {
+      video { object-fit: cover; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      video, iframe { transition-duration: 0ms; }
+    }
   </style>
 </head>
 <body>
   <main aria-label="Hoạt ảnh bó hoa tulip ASCII 3D tặng Quỳnh Như">
-    <iframe src="/runtime/" title="Bó hoa tulip ASCII 3D" allow="autoplay; fullscreen" referrerpolicy="no-referrer" onload="this.contentDocument.body.style.background='#050505'"></iframe>
+    <video id="preview" autoplay muted loop playsinline preload="auto"
+           poster="/video/flower-poster.jpg" disablepictureinpicture
+           controlslist="nodownload noplaybackrate noremoteplayback"
+           aria-label="Hoạt ảnh bó hoa tulip">
+      <source src="/video/tulip_bouquet.mp4" type="video/mp4">
+    </video>
+    <iframe id="renderer" data-src="/runtime/" title="Bó hoa tulip ASCII 3D"
+            allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>
   </main>
+  <script>
+    const preview = document.getElementById('preview');
+    const renderer = document.getElementById('renderer');
+    const stage = document.querySelector('main');
+    let started = false;
+
+    function startRenderer() {
+      if (started) return;
+      started = true;
+      renderer.src = renderer.dataset.src;
+      const readyCheck = window.setInterval(() => {
+        try {
+          const loader = renderer.contentDocument?.getElementById('infobox');
+          if (loader && getComputedStyle(loader).display === 'none') {
+            stage.classList.add('live');
+            window.clearInterval(readyCheck);
+          }
+        } catch (_) { /* Keep the preview visible until the renderer is ready. */ }
+      }, 400);
+    }
+
+    preview.addEventListener('playing', startRenderer, { once: true });
+    preview.play().catch(startRenderer);
+    window.setTimeout(startRenderer, 2500);
+  </script>
 </body>
 </html>

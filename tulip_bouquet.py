@@ -590,6 +590,13 @@ def load_font(size: int, bold: bool = False) -> pygame.font.Font:
     return pygame.font.Font(pygame.font.match_font(FONT_NAMES, bold=bold), size)
 
 
+def load_greeting_font(size: int) -> pygame.font.Font:
+    font_path = Path(__file__).resolve().parent / "webapp" / "fonts" / "Nunito[wght].ttf"
+    font = pygame.font.Font(str(font_path), size)
+    font.set_bold(True)
+    return font
+
+
 class Painter:
     def __init__(self, width: int, height: int):
         self.k = width / WIDTH
@@ -600,7 +607,7 @@ class Painter:
         self.cell_w = font.size("0")[0]
         self.cell_h = max(1, round(size * LINE_HEIGHT))
         self.hud_font = load_font(max(11, round(HUD_SIZE * self.k)))
-        self.greeting_font = load_font(max(14, round(GREETING_SIZE * self.k)), bold=True)
+        self.greeting_font = load_greeting_font(max(14, round(GREETING_SIZE * self.k)))
         self.scene = Scene(width, height, self.cell_w, self.cell_h)
         self.grid_size = (self.scene.cols * self.cell_w, self.scene.rows * self.cell_h)
         self.mask = pygame.Surface(self.grid_size, 0, 32)
