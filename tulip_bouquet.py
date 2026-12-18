@@ -58,10 +58,10 @@ VORTEX_TURNS = 1.6
 VORTEX_ARMS = 3
 VORTEX_FLIGHT = 0.52
 
-CHAR_SIZE = 15
+CHAR_SIZE = 9
 LINE_HEIGHT = 0.95
 BOLD = True
-CELL_FILL = 0.42
+CELL_FILL = 0.56
 BRIGHTNESS = 1.55
 OUTLINE = 0.52
 OCCLUSION = 0.62
@@ -90,13 +90,13 @@ FONT_NAMES = "consolas,jetbrainsmono,couriernew,dejavusansmono,menlo,monospace"
 EMPTY_M, TULIP_M, STEM_M, LEAF_M, BLOSSOM_M, PAPER_M, RIBBON_M, PETAL_M = range(8)
 TOKENS = (
     (" ", " ", " "),
-    ("quynhnhu", "quynhnhu", "quynhnhu"),
-    ("quynhnhu", "quynhnhu", "quynhnhu"),
-    ("quynhnhu", "quynhnhu", "quynhnhu"),
-    ("quynhnhu", "quynhnhu", "quynhnhu"),
-    ("quynhnhu", "quynhnhu", "quynhnhu"),
-    ("quynhnhu", "quynhnhu", "quynhnhu"),
-    ("quynhnhu", "quynhnhu", "quynhnhu"),
+    ("QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu"),
+    ("QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu"),
+    ("QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu"),
+    ("QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu"),
+    ("QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu"),
+    ("QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu"),
+    ("QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu", "QuynhNhu-QuynhNhu"),
 )
 
 TAU = math.tau
