@@ -61,10 +61,10 @@ VORTEX_TURNS = 1.6
 VORTEX_ARMS = 3
 VORTEX_FLIGHT = 0.52
 
-CHAR_SIZE = 9
+CHAR_SIZE = 15
 LINE_HEIGHT = 0.95
 BOLD = True
-CELL_FILL = 0.56
+CELL_FILL = 0.42
 BRIGHTNESS = 1.55
 OUTLINE = 0.52
 OCCLUSION = 0.62
@@ -83,12 +83,10 @@ DUST_COLOR = (255, 206, 130)
 RAY_COLOR, GLOW_COLOR = (255, 176, 104), (255, 214, 140)
 ANTHER_COLOR, PISTIL_COLOR = (92, 62, 40), (222, 218, 132)
 
-USERNAME = "quỳnh như - người đẹp nhất thế gian"
-HUD_SIZE = 25
+USERNAME = "Quỳnh Như - Người đẹp nhất thế gian"
 GREETING_SIZE = 38
 HUD_MARGIN = 56
-HUD_COLOR = (255, 35, 45)
-HUD_DIM = (130, 130, 130)
+HUD_COLOR = (255, 255, 255)
 FONT_DIR = Path(__file__).resolve().parent / "fonts"
 
 
@@ -609,7 +607,6 @@ class Painter:
         font = load_font(size, BOLD)
         self.cell_w = font.size("0")[0]
         self.cell_h = max(1, round(size * LINE_HEIGHT))
-        self.hud_font = load_font(max(11, round(HUD_SIZE * self.k)))
         self.greeting_font = load_greeting_font(max(14, round(GREETING_SIZE * self.k)))
         self.scene = Scene(width, height, self.cell_w, self.cell_h)
         self.grid_size = (self.scene.cols * self.cell_w, self.scene.rows * self.cell_h)
@@ -660,7 +657,7 @@ class Painter:
         self._draw_rays(phase, min(t, 1.0))
         self.canvas.blit(self.mask, (0, 0), special_flags=pygame.BLEND_RGB_MAX)
         self._draw_dust(phase, min(t, 1.0), material)
-        self._draw_hud(bloom, int((char != self.blank).sum()))
+        self._draw_hud()
         return self.canvas
 
     def _draw_rays(self, phase: float, t: float) -> None:
@@ -686,19 +683,12 @@ class Painter:
             glyph.set_alpha(int(255 * shine * smoothstep(0.3, 1.0, t)))
             self.canvas.blit(glyph, glyph.get_rect(center=(round(px), round(py))))
 
-    def _draw_hud(self, bloom: float, letters: int) -> None:
-        font, margin = self.hud_font, round(HUD_MARGIN * self.k)
-        greeting = self.greeting_font
-        line = round(font.get_linesize() * 1.25)
-        greeting_line = round(greeting.get_linesize() * 1.15)
-        lines = ((f"tulips {len(TULIPS)}   bloom {bloom:4.0%}", HUD_DIM),
-                 (f"letters {letters:,}", HUD_DIM))
-        top = self.size[1] - margin - greeting_line - line * len(lines)
-        greeting_surface = greeting.render(USERNAME, True, HUD_COLOR)
-        greeting_surface.set_alpha(200)
-        self.canvas.blit(greeting_surface, (margin, top))
-        for i, (s, color) in enumerate(lines):
-            self.canvas.blit(font.render(s, True, color), (margin, top + greeting_line + i * line))
+    def _draw_hud(self) -> None:
+        greeting_surface = self.greeting_font.render(USERNAME, True, HUD_COLOR)
+        margin = round(HUD_MARGIN * self.k)
+        x = (self.size[0] - greeting_surface.get_width()) // 2
+        y = self.size[1] - margin - greeting_surface.get_height()
+        self.canvas.blit(greeting_surface, (x, y))
 
 
 class Exporter:
@@ -863,7 +853,7 @@ def main() -> None:
 async def browser_main():
     import asyncio
     pygame.init()
-    width, height = 480, 854
+    width, height = 648, 1152
     window = pygame.display.set_mode((width, height))
     pygame.display.set_caption("Quỳnh Như — người đẹp nhất thế gian")
     painter = Painter(width, height)
