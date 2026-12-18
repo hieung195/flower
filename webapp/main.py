@@ -89,7 +89,7 @@ GREETING_SIZE = 38
 HUD_MARGIN = 56
 HUD_COLOR = (255, 35, 45)
 HUD_DIM = (130, 130, 130)
-FONT_NAMES = "consolas,jetbrainsmono,couriernew,dejavusansmono,menlo,monospace"
+FONT_DIR = Path(__file__).resolve().parent / "fonts"
 
 
 EMPTY_M, TULIP_M, STEM_M, LEAF_M, BLOSSOM_M, PAPER_M, RIBBON_M, PETAL_M = range(8)
@@ -590,7 +590,8 @@ class Scene:
 
 
 def load_font(size: int, bold: bool = False) -> pygame.font.Font:
-    return pygame.font.Font(pygame.font.match_font(FONT_NAMES, bold=bold), size)
+    filename = "Arial Bold.ttf" if bold else "Arial.ttf"
+    return pygame.font.Font(str(FONT_DIR / filename), size)
 
 
 class Painter:
